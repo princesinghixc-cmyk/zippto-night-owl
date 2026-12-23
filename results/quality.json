@@ -1,0 +1,23 @@
+{
+  "raw": 340249,
+  "events": 336547,
+  "live": 335647,
+  "delivered": 316981,
+  "refunds": 10005,
+  "fact": 173726,
+  "utc": 102224,
+  "duplicates": 3702,
+  "test": 900,
+  "cancelled": 8661,
+  "exact": 1133,
+  "city_fixes": 102359,
+  "time_flips": 17710,
+  "launch_flips": 201,
+  "idle": 0,
+  "calendar": 896,
+  "night_buyers": 8968,
+  "repeaters": 7687,
+  "fee_leaks": 0,
+  "night_min": 10,
+  "night_max": 66
+}

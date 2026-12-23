@@ -1,0 +1,24 @@
+﻿number,question,answer,sql
+1,Clean delivered orders across 16 weeks,"316,981",SELECT count(*) AS delivered FROM delivered;
+2,"Net GMV by city, ranked in INR","Bengaluru INR 32,123,771.74 | Mumbai INR 29,164,027.49 | Gurugram INR 17,017,372.66 | Hyderabad INR 16,815,852.52","SELECT city, sum(gmv-refund) AS net_gmv
+FROM fact GROUP BY city ORDER BY net_gmv DESC;"
+3,Night share of orders (%),16.89%,SELECT 100.0*avg((band='Night')::INT) AS pct FROM fact;
+4,Average basket in INR,Night INR 475.08 | Day INR 575.30,"SELECT band, avg(gmv) AS aov FROM fact
+GROUP BY band ORDER BY band DESC;"
+5,Delivered within promise (%),Night 80.31% | Day 66.58%,"SELECT band, 100.0*avg(on_time) AS pct FROM fact
+GROUP BY band ORDER BY band DESC;"
+6,Fully loaded contribution per order in INR,Night INR -21.52 | Day INR 97.17,"SELECT band, avg(cm) AS cm_order FROM fact
+GROUP BY band ORDER BY band DESC;"
+7,Lowest night contribution per order in INR,Hyderabad INR -52.14,"SELECT city, avg(cm) AS cm_order FROM fact WHERE band='Night'
+GROUP BY city ORDER BY cm_order LIMIT 1;"
+8,Repeat among night buyers (%),85.72%,"SELECT 100.0*avg((nights>=2)::INT) AS pct
+FROM users WHERE nights>=1;"
+9,Refunded share of GMV (%),Night 2.72% | Day 1.81%,"SELECT band, 100.0*sum(refund)/sum(gmv) AS pct FROM fact
+GROUP BY band ORDER BY band DESC;"
+10,Duplicate event rows removed,"3,702",SELECT (SELECT count(*) FROM raw) - count(*) AS removed FROM events;
+11,UTC stamps before cleaning,"102,224","SELECT count(*) AS utc_rows FROM raw WHERE ends_with(created_at,'Z');"
+12,Night orders per assigned user and relative lift,Free 0.746706 | Control 0.650129 | Lift +14.85%,"WITH arms AS (
+  SELECT avg(nights) FILTER (experiment_group='free_delivery') AS f,
+         avg(nights) FILTER (experiment_group='control') AS c FROM users
+)
+SELECT f, c, 100*(f/c-1) AS lift_pct FROM arms;"

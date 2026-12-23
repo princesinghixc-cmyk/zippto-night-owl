@@ -1,0 +1,3 @@
+experiment_group,delivery_fee,orders
+control,25.0000000000,13589
+free_delivery,0.0000000000,15754
